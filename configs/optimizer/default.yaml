@@ -1,0 +1,16 @@
+# Phase 5 rolling-horizon stochastic MILP optimizer configuration
+k_scenarios: 25
+fairness_mode: "max_min"        # max_min | disparity_bound | gini
+uncertainty_mode: "stochastic_cvar"  # deterministic | stochastic_saa | stochastic_cvar
+cvar_alpha: 0.80
+beta_cvar: 0.35
+
+lambda_delay: 0.04
+lambda_switch: 0.65
+lambda_fair: 0.85
+disparity_delta: 0.30
+
+# Solver engineering caps
+time_limit_s: 2.0
+mip_rel_gap: 0.02
+min_active_zone_demand: 0.5

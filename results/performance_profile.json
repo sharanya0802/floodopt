@@ -1,0 +1,73 @@
+{
+  "stream_metrics": {
+    "events_received": 532,
+    "events_processed": 529,
+    "late_accepted": 24,
+    "late_dropped": 3,
+    "duplicates_collapsed": 42,
+    "triggers_fired": 48,
+    "p50_process_latency_ms": 0.0009,
+    "p95_process_latency_ms": 0.0387,
+    "throughput_eps": 182147.6
+  },
+  "fleet_scaling": [
+    {
+      "fleet_size": 8,
+      "n_zones": 15,
+      "p50_ms": 226.45,
+      "p95_ms": 296.0,
+      "max_ms": 298.88
+    },
+    {
+      "fleet_size": 16,
+      "n_zones": 15,
+      "p50_ms": 362.45,
+      "p95_ms": 726.51,
+      "max_ms": 851.24
+    },
+    {
+      "fleet_size": 24,
+      "n_zones": 15,
+      "p50_ms": 2007.7,
+      "p95_ms": 2011.98,
+      "max_ms": 2014.99
+    },
+    {
+      "fleet_size": 32,
+      "n_zones": 15,
+      "p50_ms": 1318.75,
+      "p95_ms": 1752.6,
+      "max_ms": 1843.67
+    }
+  ],
+  "zone_scaling": [
+    {
+      "fleet_size": 16,
+      "n_zones": 10,
+      "p50_ms": 1654.31,
+      "p95_ms": 2006.3,
+      "max_ms": 2006.36
+    },
+    {
+      "fleet_size": 16,
+      "n_zones": 15,
+      "p50_ms": 340.26,
+      "p95_ms": 931.63,
+      "max_ms": 1107.05
+    },
+    {
+      "fleet_size": 16,
+      "n_zones": 30,
+      "p50_ms": 2011.35,
+      "p95_ms": 2013.88,
+      "max_ms": 2014.92
+    },
+    {
+      "fleet_size": 16,
+      "n_zones": 50,
+      "p50_ms": 2024.3,
+      "p95_ms": 2027.05,
+      "max_ms": 2027.2
+    }
+  ]
+}

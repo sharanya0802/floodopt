@@ -1,0 +1,27 @@
+% Auto-generated from results/ablation_summary.parquet (SYNTHETIC DATA)
+\begin{tabular}{llccc}
+\toprule
+Scenario & Variant & Unmet Frac. & Max--Min Gap & Reassign. \\
+\midrule
+Baseline (Michaung) & \textbf{Proposed} & 0.163 & 0.478 & 50.9 \\
+ & $-$ Uncertainty & 0.189 & 0.567 & 57.2 \\
+ & $-$ Fairness & 0.145 & 0.662 & 40.3 \\
+ & $-$ Switch Penalty & 0.190 & 0.497 & 64.9 \\
+ & $-$ Deduplication & 0.171 & 0.514 & 56.5 \\
+ & $-$ Bias Correction & 0.271 & 0.723 & 43.0 \\
+\midrule
+Strong Spatial Skew & \textbf{Proposed} & 0.155 & 0.426 & 43.6 \\
+ & $-$ Uncertainty & 0.193 & 0.493 & 51.7 \\
+ & $-$ Fairness & 0.130 & 0.500 & 29.4 \\
+ & $-$ Switch Penalty & 0.184 & 0.459 & 60.1 \\
+ & $-$ Deduplication & 0.168 & 0.505 & 46.0 \\
+ & $-$ Bias Correction & 0.316 & 0.848 & 28.4 \\
+\midrule
+Combined Worst-Case & \textbf{Proposed} & 0.317 & 0.707 & 47.6 \\
+ & $-$ Uncertainty & 0.345 & 0.710 & 53.2 \\
+ & $-$ Fairness & 0.279 & 0.862 & 35.5 \\
+ & $-$ Switch Penalty & 0.341 & 0.734 & 59.1 \\
+ & $-$ Deduplication & 0.325 & 0.715 & 48.0 \\
+ & $-$ Bias Correction & 0.455 & 0.978 & 23.5 \\
+\bottomrule
+\end{tabular}

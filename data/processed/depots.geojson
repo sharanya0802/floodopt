@@ -1,0 +1,13 @@
+{
+"type": "FeatureCollection",
+"name": "depots",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "depot_id": "D1", "name": "Tondiarpet North Hub", "region": "North", "lat": 13.1285, "lon": 80.289, "capacity_units": 4 }, "geometry": { "type": "Point", "coordinates": [ 80.289, 13.1285 ] } },
+{ "type": "Feature", "properties": { "depot_id": "D2", "name": "Madhavaram Northern Hub", "region": "North", "lat": 13.1488, "lon": 80.2314, "capacity_units": 3 }, "geometry": { "type": "Point", "coordinates": [ 80.2314, 13.1488 ] } },
+{ "type": "Feature", "properties": { "depot_id": "D3", "name": "Egmore Central SDRF Hub", "region": "Central", "lat": 13.0732, "lon": 80.2609, "capacity_units": 5 }, "geometry": { "type": "Point", "coordinates": [ 80.2609, 13.0732 ] } },
+{ "type": "Feature", "properties": { "depot_id": "D4", "name": "Anna Nagar West Hub", "region": "Central", "lat": 13.085, "lon": 80.2101, "capacity_units": 4 }, "geometry": { "type": "Point", "coordinates": [ 80.2101, 13.085 ] } },
+{ "type": "Feature", "properties": { "depot_id": "D5", "name": "Adyar South Hub", "region": "South", "lat": 13.0063, "lon": 80.2574, "capacity_units": 4 }, "geometry": { "type": "Point", "coordinates": [ 80.2574, 13.0063 ] } },
+{ "type": "Feature", "properties": { "depot_id": "D6", "name": "Sholinganallur OMR Hub", "region": "South", "lat": 12.901, "lon": 80.2279, "capacity_units": 3 }, "geometry": { "type": "Point", "coordinates": [ 80.2279, 12.901 ] } }
+]
+}

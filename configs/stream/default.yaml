@@ -1,0 +1,25 @@
+# Phase 3 stream processing and operational state configuration
+epoch_min: 15.0
+max_out_of_orderness_min: 10.0
+allowed_lateness_min: 15.0
+
+dedup:
+  window_min: 12.0
+  spatial_radius_m: 950.0
+  min_text_similarity: 0.45
+
+triggers:
+  demand_shift_threshold: 4.0
+  surge_rate_multiplier: 1.8
+  emit_on_epoch_boundary: true
+  emit_on_road_change: true
+
+kafka:
+  bootstrap_servers: "localhost:19092"
+  group_id: "floodopt-state-engine"
+  topics:
+    incidents: "incidents"
+    hazard: "hazard"
+    road_status: "road_status"
+    fleet: "fleet"
+    decisions: "decisions"

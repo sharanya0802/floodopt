@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "FloodOpt: Fairness- and Uncertainty-Aware Real-Time Flood Response Optimization"
+message: "If you use this software or evaluation artifact, please cite it as below."
+type: software
+authors:
+  - family-names: "Research Team"
+    given-names: "FloodOpt"
+version: "0.1.0"
+date-released: "2026-12-06"
+license: "MIT"
+keywords:
+  - urban flood response
+  - streaming analytics
+  - conformal prediction
+  - stochastic optimization
+  - fairness
+  - Chennai

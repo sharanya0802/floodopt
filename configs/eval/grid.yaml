@@ -1,0 +1,53 @@
+# Phase 6 full and --quick experiment grid configuration
+full_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]
+quick_seeds: [42, 43, 44, 45, 46]
+
+ablation_scenarios:
+  - "baseline"
+  - "strong_spatial_skew"
+  - "combined_worst_case"
+
+scenarios:
+  baseline:
+    label: "Baseline (Michaung)"
+    overrides: {}
+  high_report_loss:
+    label: "High Report Loss"
+    overrides:
+      report_loss_rate: 0.55
+      loss_spatial_skew: 0.75
+  strong_spatial_skew:
+    label: "Strong Spatial Skew"
+    overrides:
+      report_loss_rate: 0.35
+      loss_spatial_skew: 1.40
+  delayed_events:
+    label: "Delayed & Out-of-Order"
+    overrides:
+      delay_mean_min: 14.0
+      delay_std_min: 9.0
+      out_of_order_prob: 0.50
+  demand_surge:
+    label: "Severe Demand Surge"
+    overrides:
+      surge_magnitude: 3.2
+      surge_duration_min: 90.0
+  road_closures:
+    label: "Major Road Closures"
+    overrides:
+      closure_count: 4
+      closure_duration_min: 150.0
+  low_fleet:
+    label: "Constrained Fleet (10)"
+    overrides:
+      fleet_size: 10
+  combined_worst_case:
+    label: "Combined Worst-Case"
+    overrides:
+      report_loss_rate: 0.50
+      loss_spatial_skew: 1.30
+      delay_mean_min: 12.0
+      out_of_order_prob: 0.45
+      surge_magnitude: 2.8
+      closure_count: 4
+      fleet_size: 12

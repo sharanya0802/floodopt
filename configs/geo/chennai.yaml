@@ -1,0 +1,88 @@
+seed: 42
+place_name: "Chennai, Tamil Nadu, India"
+crs_geographic: "EPSG:4326"
+crs_projected: "EPSG:32644"
+
+# Bounding box [min_lon, min_lat, max_lon, max_lat] covering Greater Chennai Corporation
+bbox: [80.09, 12.82, 80.35, 13.26]
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  figure_dir: "docs/figures"
+
+sources:
+  zones_url: "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Chennai/Zones.geojson"
+  wards_url: "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Chennai/Wards.geojson"
+  dem_urls:
+    - "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N12_00_E080_00_DEM/Copernicus_DSM_COG_10_N12_00_E080_00_DEM.tif"
+    - "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N13_00_E080_00_DEM/Copernicus_DSM_COG_10_N13_00_E080_00_DEM.tif"
+  worldpop_url: "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2020/IND/ind_ppp_2020_1km_Aggregated.tif"
+
+# Representative candidate rescue depots (fire/rescue/zonal hubs; synthetic/assumed coordinates)
+depots:
+  - depot_id: "D1"
+    name: "Tondiarpet North Hub"
+    region: "North"
+    lat: 13.1285
+    lon: 80.2890
+    capacity_units: 4
+  - depot_id: "D2"
+    name: "Madhavaram Northern Hub"
+    region: "North"
+    lat: 13.1488
+    lon: 80.2314
+    capacity_units: 3
+  - depot_id: "D3"
+    name: "Egmore Central SDRF Hub"
+    region: "Central"
+    lat: 13.0732
+    lon: 80.2609
+    capacity_units: 5
+  - depot_id: "D4"
+    name: "Anna Nagar West Hub"
+    region: "Central"
+    lat: 13.0850
+    lon: 80.2101
+    capacity_units: 4
+  - depot_id: "D5"
+    name: "Adyar South Hub"
+    region: "South"
+    lat: 13.0063
+    lon: 80.2574
+    capacity_units: 4
+  - depot_id: "D6"
+    name: "Sholinganallur OMR Hub"
+    region: "South"
+    lat: 12.9010
+    lon: 80.2279
+    capacity_units: 3
+
+hazard:
+  low_lying_threshold_m: 5.0
+  very_low_lying_threshold_m: 3.0
+  waterway_decay_m: 1500.0
+  weights:
+    very_low_lying_frac: 0.35
+    low_lying_frac: 0.25
+    inverse_elevation: 0.20
+    waterway_proximity: 0.20
+
+network:
+  network_type: "drive"
+  fallback_speed_kph:
+    motorway: 55.0
+    trunk: 45.0
+    primary: 35.0
+    secondary: 28.0
+    tertiary: 22.0
+    residential: 16.0
+    unclassified: 16.0
+    default: 20.0
+  flood_baseline:
+    # Reference flood scenario for Phase 1 flooded travel-time matrix:
+    # edge speed drops proportionally to edge flood risk; edges above closure_elevation_m_max
+    # near waterways or below edge_close_depth_m are marked impassable.
+    edge_close_elevation_m: 2.2
+    max_waterway_close_dist_m: 250.0
+    speed_penalty_factor: 2.5

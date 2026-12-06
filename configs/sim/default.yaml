@@ -1,0 +1,87 @@
+seed: 42
+is_synthetic: true
+geo_processed_dir: "data/processed"
+profile_name: "michaung_2023"
+
+horizon_min: 360.0
+tick_min: 5.0
+epoch_min: 15.0
+
+rainfall:
+  # Calibrated to Cyclone Michaung stalled rainbands (~45-55 mm/h peak intensity)
+  peak_intensity_mm_hr: 50.0
+  baseline_intensity_mm_hr: 5.0
+  peak1_center_min: 110.0
+  peak1_width_min: 45.0
+  peak2_center_min: 230.0
+  peak2_width_min: 55.0
+  spatial_corr_length_km: 8.5
+  spatial_noise_std: 0.18
+  # Flood depth accumulation & drainage (meters per tick)
+  runoff_coeff: 0.0029
+  drainage_rate_per_hr: 0.055
+
+demand:
+  # Expected requests per tick at calibrated flood depth, pop=500k, vulnerability=1.0
+  base_rate_per_tick: 2.1
+  depth_threshold_m: 0.04
+  depth_exponent: 1.25
+  demand_units_mean: 2.2
+  spatial_demand_corr_std: 0.15
+
+roads:
+  closure_depth_m: 0.50
+  reopen_depth_m: 0.36
+  max_travel_inflation: 3.0
+  depth_inflation_alpha: 2.2
+  depth_inflation_beta: 1.25
+
+# Zone connectivity proxies (synthetic, higher in central/IT-corridor zones)
+zone_connectivity:
+  Z01: 0.42
+  Z02: 0.36
+  Z03: 0.48
+  Z04: 0.45
+  Z05: 0.54
+  Z06: 0.40
+  Z07: 0.68
+  Z08: 0.88
+  Z09: 0.91
+  Z10: 0.84
+  Z11: 0.74
+  Z12: 0.72
+  Z13: 0.89
+  Z14: 0.76
+  Z15: 0.82
+
+knobs:
+  report_loss_rate: 0.25
+  loss_spatial_skew: 0.75
+  delay_mean_min: 6.0
+  delay_std_min: 4.5
+  out_of_order_prob: 0.20
+  duplicate_prob: 0.30
+  false_positive_rate_per_hr: 0.25
+  location_noise_m: 350.0
+  surge_magnitude: 2.2
+  surge_start_min: 150.0
+  surge_duration_min: 60.0
+  surge_zones: ["Z01", "Z06", "Z14"]
+  closure_count: 2
+  closure_start_min: 105.0
+  closure_duration_min: 60.0
+  fleet_size: 16
+  unit_capacity_per_epoch: 3.2
+
+# Historical calibration preset overrides
+profiles:
+  michaung_2023:
+    peak_intensity_mm_hr: 50.0
+    north_central_boost: 1.25
+    south_boost: 1.05
+    surge_zones: ["Z01", "Z06", "Z14"]
+  flood_2015:
+    peak_intensity_mm_hr: 68.0
+    north_central_boost: 0.95
+    south_boost: 1.35
+    surge_zones: ["Z12", "Z13", "Z14", "Z15"]

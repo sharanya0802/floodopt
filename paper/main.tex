@@ -1,0 +1,57 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{booktabs,graphicx,amsmath,amssymb,hyperref}
+\title{Fairness- and Uncertainty-Aware Real-Time Flood Response Optimization: A Decision-Centric Evaluation}
+\author{FloodOpt Research Prototype (Synthetic Evaluation)}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a reproducible, decision-centric evaluation of streaming flood-response dispatch across Chennai's 15 Greater Chennai Corporation zones under connectivity-skewed report loss, out-of-order arrivals, and dynamic road closures. Quantitative tables and figures are auto-generated directly from \texttt{results/*.parquet}. See \texttt{paper/main.md} for the complete full-text manuscript.
+\end{abstract}
+
+\section{Figures and Generated Result Tables}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_main_comparison.pdf}
+\caption{Main scenario comparison across eight stress regimes (mean $\pm$ 95\% bootstrap CI; synthetic data).}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4_interaction_regimes.pdf}
+\caption{Interaction analysis: equity gain vs.\ efficiency delta relative to conventional MILP.}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig5_ablations.pdf}
+\caption{Ablation deltas relative to the full integrated proposed approach.}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Main scenario results across all methods ($^{\dagger}$Oracle is an unattainable upper bound).}
+\resizebox{\textwidth}{!}{\input{tables/table1_main_results.tex}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Paired Wilcoxon signed-rank tests with Holm--Bonferroni correction ($*$ denotes $p_{\text{Holm}} < 0.05$).}
+\input{tables/table2_paired_stats.tex}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Component ablation summary.}
+\resizebox{\columnwidth}{!}{\input{tables/table3_ablations.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Phase 4 Ethical AI estimation and conformal coverage audit.}
+\resizebox{\columnwidth}{!}{\input{tables/table4_estimation_audit.tex}}
+\end{table}
+
+\end{document}

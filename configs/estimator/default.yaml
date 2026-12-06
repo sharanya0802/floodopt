@@ -1,0 +1,13 @@
+# Phase 4 demand estimation, uncertainty, and fairness audit configuration
+prior_strength_kappa: 1.5
+min_reporting_rate: 0.12
+calibration_seeds: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010]
+audit_eval_seeds: [501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515]
+
+connectivity_groups:
+  low_max: 0.50
+  mid_max: 0.75
+
+conformal:
+  alphas: [0.20, 0.10]  # 80% and 90% nominal prediction intervals
+  min_scale: 0.50

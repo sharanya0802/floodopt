@@ -1,0 +1,46 @@
+name: FloodOpt CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.11 .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+      - name: Lint and format check
+        run: |
+          .venv/bin/ruff check src tests
+          .venv/bin/ruff format --check src tests
+      - name: Type check (strict mypy)
+        run: .venv/bin/mypy src
+      - name: Unit, property, equivalence & API tests
+        run: PYTHONPATH=src .venv/bin/pytest -v
+      - name: Quick reproduction smoke test (when processed geo data cached)
+        if: hashFiles('data/processed/zones.parquet') != ''
+        run: |
+          make sim-validate audit pareto
+          PYTHONPATH=src .venv/bin/python -m floodopt.eval.runner --quick
+          PYTHONPATH=src .venv/bin/python -m floodopt.eval.build_paper
+
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build React dashboard
+        run: |
+          npm ci --prefix web
+          npm run build --prefix web

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Raw downloaded data & huge rebuilt road graph (>100MB GitHub limit)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.graphml
+cache/
+
+# Frontend dependencies & build artifacts
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+
+# Experiment logs & Hydra multirun outputs (keep results/*.parquet for reproducibility)
+outputs/
+multirun/
+.hydra/
+
+# OS & Secrets
+.DS_Store
+.env
+*.pem
+*.key
